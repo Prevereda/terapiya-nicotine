@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Бездымный никотин, пути доставки и стимуляторы -- Доклад по терапии</title>
+  <title>Бездымный никотин, пути доставки и стимуляторы — Доклад по терапии</title>
   <style>
     /* ==========================================================================
-       БАЗОВЫЕ ТОКЕНЫ И КЛИНИЧЕСКАЯ ТИПОГРАФИКА (БЕЗ ВНЕШНИХ ЗАВИСИМОСТЕЙ)
+       БАЗОВЫЕ ТОКЕНЫ И КЛИНИЧЕСКАЯ ТИПОГРАФИКА (ТЁМНО-КРАСНАЯ ТЕМА)
        ========================================================================== */
     :root {
-      --bg-page: #f8fafc;
+      --bg-page: #fdf8f8;
       --bg-card: #ffffff;
-      --bg-subtle: #f1f5f9;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-light: #64748b;
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --primary-soft: #e0f2fe;
-      --teal: #0d9488;
-      --teal-soft: #ccfbf1;
-      --danger: #e11d48;
-      --danger-soft: #ffe4e6;
-      --warning: #d97706;
+      --bg-subtle: #f9efef;
+      --text-main: #1f0a0c;
+      --text-muted: #573539;
+      --text-light: #7f555a;
+      --primary: #881337;        /* Глубокий тёмно-красный / бордовый */
+      --primary-dark: #4c0519;   /* Насыщенный тёмно-вишнёвый */
+      --primary-soft: #ffe4e6;
+      --crimson: #991b1b;        /* Тёмно-красный акцент */
+      --crimson-soft: #fee2e2;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --warning: #b45309;
       --warning-soft: #fef3c7;
-      --border: #e2e8f0;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -3px rgba(15, 23, 42, 0.04);
+      --border: #eed8da;
+      --shadow-sm: 0 1px 3px rgba(76, 5, 25, 0.07), 0 1px 2px rgba(76, 5, 25, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(76, 5, 25, 0.10), 0 4px 10px -3px rgba(76, 5, 25, 0.05);
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
@@ -53,7 +53,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 250, 250, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -67,7 +67,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--teal));
+      background: linear-gradient(90deg, var(--primary-dark), var(--crimson));
       transition: width 0.15s ease-out;
     }
 
@@ -93,7 +93,7 @@
     }
 
     .brand-badge {
-      background: linear-gradient(135deg, var(--primary), var(--teal));
+      background: linear-gradient(135deg, var(--primary-dark), var(--crimson));
       color: #fff;
       padding: 4px 10px;
       border-radius: 999px;
@@ -140,25 +140,25 @@
     }
 
     .presenter-toggle.active {
-      background: #0f172a;
+      background: var(--primary-dark);
       color: #ffffff;
-      border-color: #0f172a;
+      border-color: var(--primary-dark);
     }
 
     .presenter-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #94a3b8;
+      background: #a87b80;
     }
 
     .presenter-toggle.active .presenter-dot {
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8;
+      background: #fda4af;
+      box-shadow: 0 0 8px #fda4af;
     }
 
     /* ==========================================================================
-       КОНТЕЙНЕР И СЕКЦИИ
+       КОНТЕЙНЕР, СЕКЦИИ И СЛОТЫ ДЛЯ КАРТИНОК
        ========================================================================== */
     .container {
       max-width: 1180px;
@@ -219,14 +219,53 @@
       max-width: 820px;
     }
 
-    /* Блок подсказок для докладчика (показывается при включении режима доклада) */
+    /* Стили для контейнеров изображений (плейсхолдеры + реальные фото) */
+    .media-slot {
+      margin-top: 16px;
+      border: 2px dashed #d6a4aa;
+      background: #fdf2f3;
+      border-radius: var(--radius-md);
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      color: var(--text-light);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .media-slot img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      display: block;
+    }
+
+    .media-slot-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .media-slot-hint {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      max-width: 360px;
+    }
+
+    /* Блок подсказок для докладчика */
     .speaker-note {
       display: none;
       margin-top: 16px;
       padding: 16px 20px;
-      background: #0f172a;
-      color: #f8fafc;
-      border-left: 4px solid #38bdf8;
+      background: #2b0710;
+      color: #fff1f2;
+      border-left: 4px solid #fb7185;
       border-radius: var(--radius-md);
       font-size: 0.94rem;
       box-shadow: var(--shadow-md);
@@ -241,7 +280,7 @@
       font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #38bdf8;
+      color: #fda4af;
       font-weight: 700;
       margin-bottom: 4px;
     }
@@ -256,8 +295,8 @@
        ========================================================================== */
     .hero {
       padding: 56px 0 48px;
-      background: radial-gradient(circle at top right, #e0f2fe 0%, transparent 45%),
-                  radial-gradient(circle at bottom left, #ccfbf1 0%, transparent 40%);
+      background: radial-gradient(circle at top right, #ffe4e6 0%, transparent 48%),
+                  radial-gradient(circle at bottom left, #fecdd3 0%, transparent 42%);
     }
 
     .hero-grid {
@@ -291,7 +330,7 @@
     .stat-val {
       font-size: 1.35rem;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: var(--primary);
     }
 
     .stat-lbl {
@@ -346,7 +385,7 @@
 
     .btn-secondary:hover {
       border-color: var(--primary);
-      color: var(--primary-dark);
+      color: var(--primary);
     }
 
     /* ==========================================================================
@@ -377,9 +416,9 @@
     }
 
     .badge-amber { background: var(--warning-soft); color: #92400e; }
-    .badge-teal { background: var(--teal-soft); color: #115e59; }
-    .badge-rose { background: var(--danger-soft); color: #9f1239; }
-    .badge-blue { background: var(--primary-soft); color: #075985; }
+    .badge-crimson { background: var(--crimson-soft); color: #7f1d1d; }
+    .badge-rose { background: var(--primary-soft); color: #881337; }
+    .badge-dark { background: #4c0519; color: #ffe4e6; }
 
     .clean-list {
       list-style: none;
@@ -409,8 +448,8 @@
        ========================================================================== */
     .ph-panel {
       margin-top: 24px;
-      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
-      border: 1px solid #bae6fd;
+      background: linear-gradient(135deg, #ffffff 0%, #fff1f2 100%);
+      border: 1px solid #fecdd3;
       border-radius: var(--radius-lg);
       padding: 26px;
     }
@@ -446,6 +485,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px;
+      transition: border-color 0.2s, background-color 0.2s;
     }
 
     /* ==========================================================================
@@ -479,7 +519,7 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 4px 12px rgba(136, 19, 55, 0.25);
     }
 
     .pk-layout {
@@ -526,13 +566,13 @@
     }
 
     .step-card:hover {
-      border-color: #7dd3fc;
+      border-color: #fda4af;
       transform: translateY(-2px);
     }
 
     .step-card.active {
-      border-color: var(--teal);
-      background: #f0fdfa;
+      border-color: var(--primary);
+      background: #fff1f2;
       box-shadow: var(--shadow-md);
     }
 
@@ -551,7 +591,7 @@
     }
 
     .step-card.active .step-num {
-      background: var(--teal);
+      background: var(--primary);
       color: #fff;
     }
 
@@ -559,7 +599,7 @@
       margin-top: 18px;
       background: #fff;
       border: 1px solid var(--border);
-      border-left: 5px solid var(--teal);
+      border-left: 5px solid var(--primary);
       border-radius: var(--radius-md);
       padding: 22px;
     }
@@ -601,9 +641,9 @@
     }
 
     .organ-btn.active {
-      background: #0f172a;
+      background: var(--primary-dark);
       color: #fff;
-      border-color: #0f172a;
+      border-color: var(--primary-dark);
     }
 
     /* ==========================================================================
@@ -688,18 +728,18 @@
       margin-top: 16px;
       padding: 16px 20px;
       background: var(--danger-soft);
-      border: 1px solid #fda4af;
+      border: 1px solid #fca5a5;
       border-radius: var(--radius-md);
-      color: #881337;
+      color: #7f1d1d;
       font-size: 0.93rem;
     }
 
     /* ==========================================================================
-       ПОДВАЛ И ПАМЯТКА ТЕРАПЕВТА
+       ПОДВАЛ И ПАМЯТКА ТЕРАПЕВТА (ТЁМНО-БОРДОВЫЙ)
        ========================================================================== */
     footer {
-      background: #0f172a;
-      color: #cbd5e1;
+      background: #2b0710;
+      color: #f3d5d8;
       padding: 44px 0;
       margin-top: 24px;
     }
@@ -717,7 +757,7 @@
 
     .anamnesis-item {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 228, 230, 0.16);
       padding: 14px 16px;
       border-radius: var(--radius-md);
       font-size: 0.9rem;
@@ -811,6 +851,16 @@
               <div class="stat-lbl">Пик концентрации (Tmax) при буккальном пути</div>
             </div>
           </div>
+
+          <!-- ================================================================
+               СЛОТ ДЛЯ ИЗОБРАЖЕНИЯ №1 (ГЛАВНАЯ СХЕМА / ОБЛОЖКА ДОКЛАДА)
+               ================================================================ -->
+          <div class="media-slot">
+            <!-- <img src="ВАША_ССЫЛКА_НА_ИЗОБРАЖЕНИЕ_1" alt="Схема путей доставки никотина в организм" /> -->
+            <div class="media-slot-placeholder">
+              <div class="media-slot-label">[Место для изображения №1: Общая схема доставки никотина]</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -831,19 +881,43 @@
           <h3>Классический влажный снюс</h3>
           <ul class="clean-list">
             <li><strong>Состав:</strong> измельчённый табачный лист, вода, поваренная соль (до 8–10%), карбонат натрия, увлажнители.</li>
-            <li><strong>Токсикологический профиль:</strong> содержит табакоспецифические нитрозамины (TSNA -- NNK, NNN), полициклические ароматические углеводороды и следы тяжёлых металлов.</li>
+            <li><strong>Токсикологический профиль:</strong> содержит табакоспецифические нитрозамины (TSNA — NNK, NNN), полициклические ароматические углеводороды и следы тяжёлых металлов.</li>
             <li><strong>Клинический акцент:</strong> доказанный фактор риска плоскоклеточного рака полости рта, глотки, пищевода и поджелудочной железы.</li>
           </ul>
+
+          <!-- ================================================================
+               СЛОТ ДЛЯ ИЗОБРАЖЕНИЯ №2 (КЛАССИЧЕСКИЙ СНЮС / ТАБАЧНАЯ МАТРИЦА)
+               ВСТАВИТЬ ССЫЛКУ НА ИЗОБРАЖЕНИЕ ЗДЕСЬ: вставьте URL в атрибут src="..." у тега <img>
+               ================================================================ -->
+          <div class="media-slot">
+            <!-- <img src="ВАША_ССЫЛКА_НА_ИЗОБРАЖЕНИЕ_2" alt="Классический табачный снюс" /> -->
+            <div class="media-slot-placeholder">
+              <div class="media-slot-label">[Место для изображения №2: Классический снюс]</div>
+              <div class="media-slot-hint">Вставьте ссылку на фото/схему табачного снюса в коде</div>
+            </div>
+          </div>
         </div>
 
         <div class="card">
-          <span class="badge badge-teal">Бестабачная матрица</span>
+          <span class="badge badge-crimson">Бестабачная матрица</span>
           <h3>Никотиновые пэки (Loop, Velo, Zyn)</h3>
           <ul class="clean-list">
             <li><strong>Состав:</strong> микрокристаллическая целлюлоза или растительные волокна, очищенный никотин (свободное основание или соли), регуляторы pH, ароматизаторы.</li>
             <li><strong>Токсикологический профиль:</strong> отсутствие табачного листа резко снижает уровень канцерогенных TSNA, но высокие дозировки никотина дают мощную нагрузку на ССС.</li>
             <li><strong>Клинический акцент:</strong> высокий риск острой никотиновой интоксикации, аритмий, артериальной гипертензии и локального химического повреждения слизистой.</li>
           </ul>
+
+          <!-- ================================================================
+               СЛОТ ДЛЯ ИЗОБРАЖЕНИЯ №3 (НИКОТИНОВЫЕ ПЭКИ / LOOP)
+               ВСТАВИТЬ ССЫЛКУ НА ИЗОБРАЖЕНИЕ ЗДЕСЬ: вставьте URL в атрибут src="..." у тега <img>
+               ================================================================ -->
+          <div class="media-slot">
+            <!-- <img src="ВАША_ССЫЛКА_НА_ИЗОБРАЖЕНИЕ_3" alt="Никотиновые пэки Loop и аналоги" /> -->
+            <div class="media-slot-placeholder">
+              <div class="media-slot-label">[Место для изображения №3: Никотиновые пэки (Loop)]</div>
+              <div class="media-slot-hint">Вставьте ссылку на фото/схему целлюлозных никотиновых пэков в коде</div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -853,30 +927,31 @@
           <div>
             <h3>Интерактивная модель: влияние pH на всасывание никотина</h3>
             <p style="font-size: 0.92rem; color: var(--text-muted);">
-              Никотин -- слабое основание (pKa ≈ 8.0). Через липидные мембраны эпителия полости рта легко проходит только <strong>неионизированная (свободная) форма</strong>.
+              Никотин — слабое основание (pKa ≈ 8.0). Через липидные мембраны эпителия полости рта легко проходит только <strong>неионизированная (свободная) форма</strong>.
             </p>
           </div>
-          <span class="badge badge-blue" id="phBadge" style="font-size: 0.95rem; padding: 6px 14px;">pH среды: 8.2</span>
+          <span class="badge badge-rose" id="phBadge" style="font-size: 0.95rem; padding: 6px 14px;">pH среды: 8.2</span>
         </div>
 
         <div class="slider-wrap">
           <input type="range" id="phSlider" min="6.5" max="9.5" step="0.1" value="8.2" oninput="updatePhModel(this.value)" />
           <div class="ph-scale-labels">
-            <span>6.5 (Слабокислая -- ионизирован)</span>
+            <span>6.5 (Слабокислая — ионизирован)</span>
             <span>8.0 (pKa никотина = 50/50)</span>
-            <span>9.5 (Щелочная -- максим. диффузия)</span>
+            <span>9.5 (Щелочная — максим. диффузия)</span>
           </div>
         </div>
 
         <div class="ph-metrics">
           <div class="ph-metric-card">
             <div style="font-size: 0.8rem; color: var(--text-light);">Доля свободного основания</div>
-            <div style="font-size: 1.45rem; font-weight: 800; color: var(--primary-dark);" id="freeBasePct">61%</div>
+            <div style="font-size: 1.45rem; font-weight: 800; color: var(--primary);" id="freeBasePct">61%</div>
             <div style="font-size: 0.8rem; color: var(--text-muted);" id="freeBaseDesc">Высокая липофильность</div>
           </div>
-          <div class="ph-metric-card">
+          <div class="ph-metric-card" id="rateCard">
             <div style="font-size: 0.8rem; color: var(--text-light);">Скорость буккального транспорта</div>
-            <div style="font-size: 1.45rem; font-weight: 800; color: var(--teal);" id="absorptionRate">Быстрая</div>
+            <!-- ЦВЕТ ЭТОГО ТЕКСТА ДИНАМИЧЕСКИ МЕНЯЕТСЯ В JS: ЗЕЛЁНЫЙ / ЖЁЛТЫЙ / ОРАНЖЕВЫЙ / КРАСНЫЙ -->
+            <div style="font-size: 1.45rem; font-weight: 800; color: #ea580c;" id="absorptionRate">Высокая</div>
             <div style="font-size: 0.8rem; color: var(--text-muted);" id="mucosalIrritation">Умеренный щелочной ожог</div>
           </div>
           <div class="ph-metric-card">
@@ -889,7 +964,7 @@
 
       <div class="speaker-note">
         <div class="speaker-note-title">Тезис для доклада</div>
-        «Обратите внимание на уравнение Гендерсона -- Хассельбаха на практике: производители добавляют щелочные буферы (карбонат или бикарбонат натрия) не случайно. Чем выше pH в подушечке, тем больше никотина переходит в незаряженную форму, моментально проходящую через слизистую щеки и вызывающую характерное пощипывание».
+        «Обратите внимание на уравнение Гендерсона — Хассельбаха на практике: производители добавляют щелочные буферы (карбонат или бикарбонат натрия) не случайно. Чем выше pH в подушечке, тем больше никотина переходит в незаряженную форму, моментально проходящую через слизистую щеки и вызывающую характерное пощипывание».
       </div>
     </div>
   </section>
@@ -908,50 +983,62 @@
         <button type="button" class="tab-btn" onclick="selectRoute('sublingual', this)">Сублингвальный (Спреи / Таблетки)</button>
         <button type="button" class="tab-btn" onclick="selectRoute('transdermal', this)">Трансдермальный (Пластырь)</button>
         <button type="button" class="tab-btn" onclick="selectRoute('intranasal', this)">Интраназальный (Спрей в нос)</button>
-        <button type="button" class="tab-btn" onclick="selectRoute('inhalation', this)">Ингаляционный (Сигарета -- эталон)</button>
+        <button type="button" class="tab-btn" onclick="selectRoute('inhalation', this)">Ингаляционный (Сигарета — эталон)</button>
       </div>
 
       <div class="pk-layout">
         <div class="chart-box">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
             <strong style="font-size: 0.92rem;">Концентрация никотина в плазме крови (нг/мл)</strong>
-            <span style="font-size: 0.78rem; color: var(--text-light);">Пунктир -- кривая сигареты</span>
+            <span style="font-size: 0.78rem; color: var(--text-light);">Пунктир — кривая сигареты</span>
           </div>
-          <!-- ДИНАМИЧЕСКИЙ SVG ГРАФИК -->
+          <!-- ДИНАМИЧЕСКИЙ SVG ГРАФИК В ТЁМНО-КРАСНЫХ ТОНАХ -->
           <svg viewBox="0 0 600 280" aria-label="График фармакокинетики никотина">
             <!-- Сетка -->
-            <line x1="55" y1="230" x2="575" y2="230" stroke="#cbd5e1" stroke-width="2" />
-            <line x1="55" y1="25" x2="55" y2="230" stroke="#cbd5e1" stroke-width="2" />
-            <line x1="55" y1="175" x2="575" y2="175" stroke="#f1f5f9" stroke-width="1" />
-            <line x1="55" y1="120" x2="575" y2="120" stroke="#f1f5f9" stroke-width="1" />
-            <line x1="55" y1="65" x2="575" y2="65" stroke="#f1f5f9" stroke-width="1" />
+            <line x1="55" y1="230" x2="575" y2="230" stroke="#e2c2c6" stroke-width="2" />
+            <line x1="55" y1="25" x2="55" y2="230" stroke="#e2c2c6" stroke-width="2" />
+            <line x1="55" y1="175" x2="575" y2="175" stroke="#f9efef" stroke-width="1" />
+            <line x1="55" y1="120" x2="575" y2="120" stroke="#f9efef" stroke-width="1" />
+            <line x1="55" y1="65" x2="575" y2="65" stroke="#f9efef" stroke-width="1" />
 
             <!-- Подписи осей -->
-            <text x="15" y="135" fill="#64748b" font-size="11" transform="rotate(-90 15,135)">Плазма (нг/мл)</text>
-            <text x="55" y="252" fill="#64748b" font-size="11">0 мин</text>
-            <text x="175" y="252" fill="#64748b" font-size="11">15 мин</text>
-            <text x="305" y="252" fill="#64748b" font-size="11">30 мин</text>
-            <text x="435" y="252" fill="#64748b" font-size="11">60 мин</text>
-            <text x="540" y="252" fill="#64748b" font-size="11">120+ мин</text>
+            <text x="15" y="135" fill="#7f555a" font-size="11" transform="rotate(-90 15,135)">Плазма (нг/мл)</text>
+            <text x="55" y="252" fill="#7f555a" font-size="11">0 мин</text>
+            <text x="175" y="252" fill="#7f555a" font-size="11">15 мин</text>
+            <text x="305" y="252" fill="#7f555a" font-size="11">30 мин</text>
+            <text x="435" y="252" fill="#7f555a" font-size="11">60 мин</text>
+            <text x="540" y="252" fill="#7f555a" font-size="11">120+ мин</text>
 
             <!-- Эталонная кривая сигареты (пунктир) -->
             <path d="M 55 230 Q 72 40 90 45 Q 130 140 240 185 T 570 218"
-                  fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,5" />
+                  fill="none" stroke="#a87b80" stroke-width="2" stroke-dasharray="5,5" />
 
             <!-- Активная заливка и кривая -->
             <path id="pkArea" d="M 55 230 C 120 220, 190 95, 290 85 C 390 80, 470 135, 570 175 L 570 230 Z"
-                  fill="rgba(2, 132, 199, 0.14)" />
+                  fill="rgba(136, 19, 55, 0.14)" />
             <path id="pkCurve" d="M 55 230 C 120 220, 190 95, 290 85 C 390 80, 470 135, 570 175"
-                  fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+                  fill="none" stroke="#881337" stroke-width="4" stroke-linecap="round" />
 
             <!-- Маркер пика -->
-            <circle id="pkPeakDot" cx="290" cy="85" r="6" fill="#0284c7" stroke="#ffffff" stroke-width="2" />
-            <text id="pkPeakLabel" x="290" y="70" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="700">Пик: 20–45 мин</text>
+            <circle id="pkPeakDot" cx="290" cy="85" r="6" fill="#881337" stroke="#ffffff" stroke-width="2" />
+            <text id="pkPeakLabel" x="290" y="70" text-anchor="middle" fill="#4c0519" font-size="12" font-weight="700">Пик: 20–45 мин</text>
           </svg>
+
+          <!-- ================================================================
+               СЛОТ ДЛЯ ИЗОБРАЖЕНИЯ №4 (АНАТОМИЯ БУККАЛЬНОГО И СУБЛИНГВАЛЬНОГО ВСАСЫВАНИЯ)
+               ВСТАВИТЬ ССЫЛКУ НА ИЗОБРАЖЕНИЕ ЗДЕСЬ: вставьте URL в атрибут src="..." у тега <img>
+               ================================================================ -->
+          <div class="media-slot" style="min-height: 130px;">
+            <!-- <img src="ВАША_ССЫЛКА_НА_ИЗОБРАЖЕНИЕ_4" alt="Анатомия буккального и сублингвального всасывания" /> -->
+            <div class="media-slot-placeholder">
+              <div class="media-slot-label">[Место для изображения №4: Анатомия кровоснабжения полости рта]</div>
+              <div class="media-slot-hint">Вставьте ссылку на иллюстрацию буккальной и сублингвальной зон в коде</div>
+            </div>
+          </div>
         </div>
 
         <div class="card" id="pkInfoCard">
-          <span class="badge badge-blue" id="pkRouteBadge">Буккальный путь</span>
+          <span class="badge badge-rose" id="pkRouteBadge">Буккальный путь</span>
           <h3 id="pkRouteTitle">Снюс, никотиновые пэки (Loop), жевательная резинка</h3>
           <p id="pkRouteMechanism" style="font-size: 0.94rem; color: var(--text-muted); margin-top: 8px;">
             Диффузия через многослойный плоский неороговевающий эпителий щёк и дёсен в венозное сплетение полости рта. Часть никотина со слюной проглатывается и проходит через печень.
@@ -983,7 +1070,7 @@
   <section id="sec-stimulants">
     <div class="container">
       <div class="section-kicker">Раздел 03 • Фармакодинамика и нейробиология</div>
-      <h2>Почему никотин -- полноценный психостимулятор</h2>
+      <h2>Почему никотин — полноценный психостимулятор</h2>
       <p class="lead">
         В общественном сознании никотин воспринимается отдельно от стимуляторов, но на рецепторном и гемодинамическом уровнях он запускает классический симпатомиметический и дофаминергический каскад. Нажимайте на этапы схемы:
       </p>
@@ -1016,11 +1103,23 @@
         <p id="cascadeText" style="color: var(--text-muted); margin-top: 6px; font-size: 0.96rem;">
           Никотин выступает экзогенным агонистом никотиновых ацетилхолиновых рецепторов (особенно подтипа α4β2 в ЦНС и α3β4 в вегетативных ганглиях). Связывание открывает катионный канал: ионы натрия и кальция устремляются внутрь нейрона, вызывая деполяризацию мембраны и экзоцитоз нейромедиаторов.
         </p>
+
+        <!-- ================================================================
+             СЛОТ ДЛЯ ИЗОБРАЖЕНИЯ №5 (СХЕМА РАБОТЫ РЕЦЕПТОРОВ nAChR И СИНАПСА)
+             ВСТАВИТЬ ССЫЛКУ НА ИЗОБРАЖЕНИЕ ЗДЕСЬ: вставьте URL в атрибут src="..." у тега <img>
+             ================================================================ -->
+        <div class="media-slot">
+          <!-- <img src="ВАША_ССЫЛКА_НА_ИЗОБРАЖЕНИЕ_5" alt="Схема активации никотиновых ацетилхолиновых рецепторов nAChR" /> -->
+          <div class="media-slot-placeholder">
+            <div class="media-slot-label">[Место для изображения №5: Сигнальный каскад nAChR и выброс нейромедиаторов]</div>
+            <div class="media-slot-hint">Вставьте ссылку на схему синапса / рецепторов в коде (блок «СЛОТ ДЛЯ ИЗОБРАЖЕНИЯ №5»)</div>
+          </div>
+        </div>
       </div>
 
       <div class="speaker-note">
         <div class="speaker-note-title">Плавный переход к теме стимуляторов</div>
-        «Именно здесь проходит мостик к другим стимуляторам: и никотин, и кофеин, и амфетамины, и синтетические катиноны в конечном итоге сходятся на гиперстимуляции катехоламиновых и дофаминовых систем. Разница -- в силе и профиле токсичности, но для сердечно-сосудистой системы пациента комбинация "крепкий пэк + энергетик или кофе" работает как аддитивный симпатомиметический удар».
+        «Именно здесь проходит мостик к другим стимуляторам: и никотин, и кофеин, и амфетамины, и синтетические катиноны в конечном итоге сходятся на гиперстимуляции катехоламиновых и дофаминовых систем. Разница — в силе и профиле токсичности, но для сердечно-сосудистой системы пациента комбинация "крепкий пэк + энергетик или кофе" работает как аддитивный симпатомиметический удар».
       </div>
     </div>
   </section>
@@ -1059,7 +1158,7 @@
         </div>
 
         <div class="card" id="organCard">
-          <span class="badge badge-rose" id="organBadge">Приоритет терапевта</span>
+          <span class="badge badge-crimson" id="organBadge">Приоритет терапевта</span>
           <h3 id="organTitle">Сердечно-сосудистая система (ССС)</h3>
           <p id="organIntro" style="color: var(--text-muted); font-size: 0.95rem;">
             Даже без угарного газа и смол никотин вызывает выброс катехоламинов, спазм периферических и коронарных сосудов, дисфункцию эндотелия и повышение агрегации тромбоцитов.
@@ -1067,9 +1166,21 @@
           <ul class="clean-list" id="organList">
             <li><strong>Артериальная гипертензия (АГ):</strong> стойкая симпатическая активация, скачки АД и снижение эффективности плановой антигипертензивной терапии.</li>
             <li><strong>Нарушения ритма сердца:</strong> синусовая тахикардия, желудочковая и наджелудочковая экстрасистолия, провокация пароксизмов фибрилляции предсердий.</li>
-            <li><strong>ИБС и сосудистые катастрофы:</strong> ускорение атерогенеза, повышение потребности миокарда в кислороде на фоне вазоспазма -- риск стенокардии, инфаркта миокарда и инсульта.</li>
+            <li><strong>ИБС и сосудистые катастрофы:</strong> ускорение атерогенеза, повышение потребности миокарда в кислороде на фоне вазоспазма — риск стенокардии, инфаркта миокарда и инсульта.</li>
             <li><strong>Облитерирующие заболевания артерий:</strong> поддержание дистального вазоспазма и микроциркуляторных нарушений.</li>
           </ul>
+
+          <!-- ================================================================
+               СЛОТ ДЛЯ ИЗОБРАЖЕНИЯ №6 (КЛИНИЧЕСКИЕ ПРОЯВЛЕНИЯ / ПОРАЖЕНИЕ ОРГАНОВ-МИШЕНЕЙ)
+               ВСТАВИТЬ ССЫЛКУ НА ИЗОБРАЖЕНИЕ ЗДЕСЬ: вставьте URL в атрибут src="..." у тега <img>
+               ================================================================ -->
+          <div class="media-slot">
+            <!-- <img src="ВАША_ССЫЛКА_НА_ИЗОБРАЖЕНИЕ_6" alt="Поражение органов-мишеней при употреблении бездымного никотина" /> -->
+            <div class="media-slot-placeholder">
+              <div class="media-slot-label">[Место для изображения №6: Органы-мишени / клинический пример (например, снюсовый кератоз или схема вазоспазма)]</div>
+              <div class="media-slot-hint">Вставьте ссылку на клиническую иллюстрацию в коде (блок «СЛОТ ДЛЯ ИЗОБРАЖЕНИЯ №6»)</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1094,9 +1205,9 @@
           </p>
         </div>
         <div class="phase-card phase-2">
-          <span class="badge badge-rose">Фаза 2 • При высокой дозе</span>
+          <span class="badge badge-crimson">Фаза 2 • При высокой дозе</span>
           <h3>Поздний деполяризационный блок</h3>
-          <p style="font-size: 0.92rem; color: #881337; margin-top: 6px;">
+          <p style="font-size: 0.92rem; color: #7f1d1d; margin-top: 6px;">
             Истощение и блокада рецепторов: резкая мышечная слабость, бледность, профузный холодный пот, падение АД (коллапс), брадикардия, сонливость, риск судорог и угнетения дыхания.
           </p>
         </div>
@@ -1108,13 +1219,13 @@
         <div class="myth-card">
           <div class="myth-q">Миф 1: «Вода с лимонной кислотой сдвинет pH крови и разорвёт молекулы никотина»</div>
           <div class="myth-a">
-            <strong>Клиническая реальность:</strong> Кислота не расщепляет молекулу никотина. В кислой среде слабое основание лишь протонируется (хуже проходит через мембраны, меньше реабсорбируется в почечных канальцах -- «ионная ловушка»). Однако <strong>70–85% никотина выводится печенью (CYP2A6)</strong>, а не почками, тогда как концентрированная кислота раздражает воспалённый желудок и провоцирует рвоту с риском аспирации.
+            <strong>Клиническая реальность:</strong> Кислота не расщепляет молекулу никотина. В кислой среде слабое основание лишь протонируется (хуже проходит через мембраны, меньше реабсорбируется в почечных канальцах — «ионная ловушка»). Однако <strong>70–85% никотина выводится печенью (CYP2A6)</strong>, а не почками, тогда как концентрированная кислота раздражает воспалённый желудок и провоцирует рвоту с риском аспирации.
           </div>
         </div>
         <div class="myth-card">
           <div class="myth-q">Миф 2: «Регидрон нейтрализует никотин и быстро снизит его уровень в крови»</div>
           <div class="myth-a">
-            <strong>Клиническая реальность:</strong> «Регидрон» -- глюкозо-солевой раствор для <strong>коррекции обезвоживания и электролитов</strong> после многократной рвоты или профузного пота. Он не связывает никотин в кровотоке. Снижение концентрации происходит естественным путём за счёт печёночного метаболизма (T½ ≈ 2 часа).
+            <strong>Клиническая реальность:</strong> «Регидрон» — глюкозо-солевой раствор для <strong>коррекции обезвоживания и электролитов</strong> после многократной рвоты или профузного пота. Он не связывает никотин в кровотоке. Снижение концентрации происходит естественным путём за счёт печёночного метаболизма (T½ ≈ 2 часа).
           </div>
         </div>
       </div>
@@ -1132,7 +1243,7 @@
 
       <div class="speaker-note">
         <div class="speaker-note-title">Резюме для аудитории</div>
-        «Главное, что облегчает состояние пациента дома при лёгкой передозировке: убрать источник, прополоскать рот не глотая, лечь (профилактика ортостатического коллапса), обеспечить прохладный воздух и пить чистую воду маленькими глотками только при отсутствии неукротимой рвоты. При падении давления, спутанности сознания или многократной рвоте -- немедленный вызов СМП».
+        «Главное, что облегчает состояние пациента дома при лёгкой передозировке: убрать источник, прополоскать рот не глотая, лечь (профилактика ортостатического коллапса), обеспечить прохладный воздух и пить чистую воду маленькими глотками только при отсутствии неукротимой рвоты. При падении давления, спутанности сознания или многократной рвоте — немедленный вызов СМП».
       </div>
     </div>
   </section>
@@ -1141,7 +1252,7 @@
   <footer>
     <div class="container">
       <h3>Памятка врача-терапевта: 4 вопроса при сборе анамнеза</h3>
-      <p style="font-size: 0.92rem; color: #94a3b8; margin-top: 4px;">
+      <p style="font-size: 0.92rem; color: #fda4af; margin-top: 4px;">
         Рекомендуется уточнять у пациентов с необъяснимой тахикардией, лабильным АД, тревогой или поражением слизистой полости рта:
       </p>
       <div class="anamnesis-grid">
@@ -1158,9 +1269,7 @@
           <strong>4. Локальные симптомы:</strong> «Отмечаете ли жжение, побеление слизистой, кровоточивость или рецессию десны в месте закладки?»
         </div>
       </div>
-      <div style="margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.82rem; color: #64748b; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-        <span>Материал подготовлен для клинического доклада по терапии (автономная версия для Netlify Drop / офлайн-показа).</span>
-        <span>Нажмите «Режим доклада» вверху для отображения тезисов спикера.</span>
+      <div style="margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255,228,230,0.14); font-size: 0.82rem; color: #cbd5e1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
       </div>
     </div>
   </footer>
@@ -1184,7 +1293,8 @@
     });
 
     /* ==========================================================================
-       2. ИНТЕРАКТИВНАЯ МОДЕЛЬ PH (УРАВНЕНИЕ ГЕНДЕРСОНА -- ХАССЕЛЬБАХА)
+       2. ИНТЕРАКТИВНАЯ МОДЕЛЬ PH (С ЦВЕТОВОЙ ИНДИКАЦИЕЙ СКОРОСТИ)
+       Медленная -> Зелёный | Умеренная -> Жёлтый | Высокая -> Оранжевый | Очень высокая -> Красный
        ========================================================================== */
     function updatePhModel(phVal) {
       const ph = parseFloat(phVal);
@@ -1197,19 +1307,31 @@
       document.getElementById('freeBasePct').textContent = pct + '%';
 
       let rateText = 'Медленная';
+      let rateColor = '#16a34a';      // Зелёный
+      let cardBg = '#f0fdf4';
+      let cardBorder = '#86efac';
       let irritText = 'Минимальное раздражение';
       let descText = 'Преобладает заряженная форма';
 
       if (ph >= 8.5) {
         rateText = 'Очень высокая';
+        rateColor = '#dc2626';        // Красный
+        cardBg = '#fef2f2';
+        cardBorder = '#fca5a5';
         irritText = 'Выраженное жжение слизистой';
         descText = 'Максимальная липофильность';
       } else if (ph >= 7.8) {
         rateText = 'Высокая';
+        rateColor = '#ea580c';        // Оранжевый
+        cardBg = '#fff7ed';
+        cardBorder = '#fdba74';
         irritText = 'Умеренный щелочной эффект';
         descText = 'Активный трансэпителиальный перенос';
       } else if (ph >= 7.2) {
         rateText = 'Умеренная';
+        rateColor = '#ca8a04';        // Жёлтый
+        cardBg = '#fefce8';
+        cardBorder = '#fde047';
         irritText = 'Слабое раздражение';
         descText = 'Смешанная ионизация';
       }
@@ -1217,7 +1339,14 @@
       // Оценка условно абсорбированной дозы из пэка 20 мг за 30 мин
       const absorbed = (20 * (0.18 + fraction * 0.42)).toFixed(1);
 
-      document.getElementById('absorptionRate').textContent = rateText;
+      const rateEl = document.getElementById('absorptionRate');
+      const rateCardEl = document.getElementById('rateCard');
+
+      rateEl.textContent = rateText;
+      rateEl.style.color = rateColor;
+      rateCardEl.style.backgroundColor = cardBg;
+      rateCardEl.style.borderColor = cardBorder;
+
       document.getElementById('mucosalIrritation').textContent = irritText;
       document.getElementById('freeBaseDesc').textContent = descText;
       document.getElementById('absorbedMg').textContent = '~' + absorbed + ' мг';
@@ -1259,7 +1388,7 @@
         mechanism: 'Медленная пассивная диффузия через роговой слой эпидермиса в дермальные капилляры с формированием депо в коже.',
         tmax: '4–8 часов',
         firstPass: 'Отсутствует',
-        clinical: 'Монотонная ровная концентрация без пиков «удовольствия» -- минимальный аддиктивный потенциал, оптимально для базовой терапии синдрома отмены.',
+        clinical: 'Монотонная ровная концентрация без пиков «удовольствия» — минимальный аддиктивный потенциал, оптимально для базовой терапии синдрома отмены.',
         curve: 'M 55 230 C 140 215, 250 165, 370 158 C 460 155, 520 156, 570 158',
         area: 'M 55 230 C 140 215, 250 165, 370 158 C 460 155, 520 156, 570 158 L 570 230 Z',
         peakX: 390,
@@ -1326,7 +1455,7 @@
       },
       {
         title: '2. Центральный эффект: дофамин, норадреналин и ацетилхолин',
-        text: 'В мезолимбической системе выброс дофамина (прилежащее ядро) формирует чувство награды и закрепляет поведение. В голубом пятне и префронтальной коре выброс норадреналина и ацетилхолина временно усиливает концентрацию внимания, скорость реакции и снижает аппетит -- классический профиль психостимулятора.'
+        text: 'В мезолимбической системе выброс дофамина (прилежащее ядро) формирует чувство награды и закрепляет поведение. В голубом пятне и префронтальной коре выброс норадреналина и ацетилхолина временно усиливает концентрацию внимания, скорость реакции и снижает аппетит — классический профиль психостимулятора.'
       },
       {
         title: '3. Периферический симпатомиметический сдвиг',
@@ -1351,13 +1480,13 @@
     const organData = {
       cvs: {
         badge: 'Приоритет терапевта',
-        badgeClass: 'badge badge-rose',
+        badgeClass: 'badge badge-crimson',
         title: 'Сердечно-сосудистая система (ССС)',
         intro: 'Даже без угарного газа и смол никотин вызывает выброс катехоламинов, спазм периферических и коронарных сосудов, дисфункцию эндотелия и повышение агрегации тромбоцитов.',
         items: [
           '<strong>Артериальная гипертензия (АГ):</strong> стойкая симпатическая активация, скачки АД и снижение эффективности плановой антигипертензивной терапии.',
           '<strong>Нарушения ритма сердца:</strong> синусовая тахикардия, желудочковая и наджелудочковая экстрасистолия, провокация пароксизмов фибрилляции предсердий.',
-          '<strong>ИБС и сосудистые катастрофы:</strong> ускорение атерогенеза, повышение потребности миокарда в кислороде на фоне вазоспазма -- риск стенокардии, инфаркта миокарда и инсульта.',
+          '<strong>ИБС и сосудистые катастрофы:</strong> ускорение атерогенеза, повышение потребности миокарда в кислороде на фоне вазоспазма — риск стенокардии, инфаркта миокарда и инсульта.',
           '<strong>Облитерирующие заболевания артерий:</strong> поддержание дистального вазоспазма и микроциркуляторных нарушений.'
         ]
       },
@@ -1367,7 +1496,7 @@
         title: 'Полость рта и ЛОР-органы',
         intro: 'Длительный контакт слизистой с высокощелочной средой и локальным вазоконстриктором нарушает трофику тканей в месте постоянной закладки.',
         items: [
-          '<strong>Снюсовый кератоз и лейкоплакия:</strong> утолщение, ороговение и белесоватые складчатые бляшки на слизистой десны или щеки (для табачного снюса -- факультативный предрак).',
+          '<strong>Снюсовый кератоз и лейкоплакия:</strong> утолщение, ороговение и белесоватые складчатые бляшки на слизистой десны или щеки (для табачного снюса — факультативный предрак).',
           '<strong>Рецессия десны и пародонтит:</strong> локальная ишемия вызывает атрофию десневого края, оголение шеек зубов и нарушение костной поддержки зуба.',
           '<strong>Плоскоклеточный рак полости рта и глотки:</strong> доказанный риск при длительном употреблении классического табачного снюса (за счёт TSNA).',
           '<strong>Хронический ринит и носовые кровотечения:</strong> специфичны для интраназальных спреев из-за локальной ишемии слизистой перегородки носа.'
@@ -1375,7 +1504,7 @@
       },
       gi: {
         badge: 'Гастроэнтерология и эндокринология',
-        badgeClass: 'badge badge-blue',
+        badgeClass: 'badge badge-rose',
         title: 'Желудочно-кишечный тракт и обмен веществ',
         intro: 'Проглатывание никотина со слюной и системный выброс кортизола и катехоламинов нарушают моторику, секрецию и углеводный обмен.',
         items: [
@@ -1387,7 +1516,7 @@
       },
       cns: {
         badge: 'Неврология и наркология',
-        badgeClass: 'badge badge-teal',
+        badgeClass: 'badge badge-dark',
         title: 'Нервная система и психическое здоровье',
         intro: 'Высокие разовые дозы в современных пэках (20–50+ мг) ускоряют нейроадаптацию и истощают адаптационные резервы ЦНС.',
         items: [
@@ -1430,7 +1559,7 @@
         <h4 style="margin-bottom: 12px; color: var(--primary-dark);">Догоспитальный этап: что реально облегчает состояние пациента</h4>
         <div class="checklist-item">
           <div class="check-num">1</div>
-          <div><strong>Немедленно прекратить всасывание:</strong> удалить пэк, снюс или жвачку изо рта; тщательно прополоскать рот прохладной водой и сплюнуть (не глотать остатки слюны). При попадании жидкости для вейпов на кожу -- смыть водой с мылом.</div>
+          <div><strong>Немедленно прекратить всасывание:</strong> удалить пэк, снюс или жвачку изо рта; тщательно прополоскать рот прохладной водой и сплюнуть (не глотать остатки слюны). При попадании жидкости для вейпов на кожу — смыть водой с мылом.</div>
         </div>
         <div class="checklist-item">
           <div class="check-num">2</div>
@@ -1442,14 +1571,14 @@
         </div>
         <div class="checklist-item">
           <div class="check-num">4</div>
-          <div><strong>Дробное питьё чистой воды и контроль дыхания:</strong> только при ясном сознании и отсутствии неукротимой рвоты -- по 1–2 глотка обычной воды. Медленный выдох (вдох 4 сек, выдох 6–8 сек) снижает гипервентиляцию и тахикардию.</div>
+          <div><strong>Дробное питьё чистой воды и контроль дыхания:</strong> только при ясном сознании и отсутствии неукротимой рвоты — по 1–2 глотка обычной воды. Медленный выдох (вдох 4 сек, выдох 6–8 сек) снижает гипервентиляцию и тахикардию.</div>
         </div>
         <div class="checklist-item">
           <div class="check-num">5</div>
           <div><strong>Энтеросорбент при проглатывании:</strong> если пациент случайно проглотил пэк или табак, в ранние сроки (при сохранном сознании) допустим приём активированного угля или смектита для связывания остатка в просвете ЖКТ.</div>
         </div>
         <div class="danger-box">
-          <strong>Категорически запрещено:</strong> вызывать рвоту искусственно, заливать воду с лимонной кислотой, поить человека с угнетённым сознанием или «перебивать» слабость кофеином и энергетиками. При падении АД, судорогах, спутанности сознания или многократной рвоте -- срочный вызов СМП (103 / 112).
+          <strong>Категорически запрещено:</strong> вызывать рвоту искусственно, заливать воду с лимонной кислотой, поить человека с угнетённым сознанием или «перебивать» слабость кофеином и энергетиками. При падении АД, судорогах, спутанности сознания или многократной рвоте — срочный вызов СМП (103 / 112).
         </div>
       `,
       ems: `
@@ -1472,7 +1601,7 @@
         </div>
         <div class="checklist-item">
           <div class="check-num">5</div>
-          <div><strong>Холинолитическая и деконтаминационная терапия по показаниям:</strong> при выраженном мускариновом кризе (тяжёлая брадикардия, бронхорея, гиперсаливация) -- введение атропина под контролем врача. При недавнем проглатывании токсической дозы в стационаре -- зондовое промывание желудка и энтеросорбция.</div>
+          <div><strong>Холинолитическая и деконтаминационная терапия по показаниям:</strong> при выраженном мускариновом кризе (тяжёлая брадикардия, бронхорея, гиперсаливация) — введение атропина под контролем врача. При недавнем проглатывании токсической дозы в стационаре — зондовое промывание желудка и энтеросорбция.</div>
         </div>
       `
     };
